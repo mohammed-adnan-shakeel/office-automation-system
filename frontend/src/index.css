@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Light Theme - Based on your colors */
+    --background: 210 33% 98%; /* f8fafc */
+    --foreground: 176 35% 20%; /* 1f4340 */
+
+    --card: 0 0% 100%; /* ffffff */
+    --card-foreground: 176 35% 20%; /* 1f4340 */
+
+    --popover: 0 0% 100%; /* ffffff */
+    --popover-foreground: 176 35% 20%; /* 1f4340 */
+
+    /* Primary: Teal from your palette */
+    --primary: 176 33% 50%; /* #56aaa4 */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Light Gray from your palette */
+    --secondary: 210 33% 90%; /* e2e8f0 */
+    --secondary-foreground: 176 35% 20%;
+
+    /* Muted: Light Gray variations */
+    --muted: 210 33% 96%;
+    --muted-foreground: 215 20% 50%; /* 64748b */
+
+    /* Accent: Primary Dark from your palette */
+    --accent: 176 33% 40%; /* #478f89 */
+    --accent-foreground: 0 0% 100%;
+
+    /* Status Colors - Adjusted to complement your teal theme */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border and Input */
+    --border: 210 33% 90%; /* e2e8f0 */
+    --input: 210 33% 90%;
+    --ring: 176 33% 50%; /* Primary color */
+
+    --radius: 0.5rem;
+
+    /* Sidebar - Using your dark colors */
+    --sidebar-background: 176 35% 7%; /* 0a1817 */
+    --sidebar-foreground: 210 33% 98%; /* f8fafc */
+    --sidebar-primary: 176 33% 50%; /* 56aaa4 */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 176 35% 12%;
+    --sidebar-accent-foreground: 210 33% 98%;
+    --sidebar-border: 176 35% 12%;
+    --sidebar-ring: 176 33% 50%;
+
+    /* Chart Colors - Teal theme variations */
+    --chart-1: 176 33% 50%; /* Primary teal */
+    --chart-2: 176 33% 40%; /* Primary dark */
+    --chart-3: 173 80% 40%; /* Complementary teal */
+    --chart-4: 38 92% 50%; /* Warning/orange */
+    --chart-5: 142 71% 45%; /* Success green */
+
+    /* Transition from your theme */
+    --transition: all 0.3s ease;
+  }
+
+  .dark {
+    /* Dark Theme - Using your darker colors */
+    --background: 176 35% 7%; /* 0a1817 */
+    --foreground: 210 33% 98%; /* f8fafc */
+
+    --card: 176 35% 12%;
+    --card-foreground: 210 33% 98%;
+
+    --popover: 176 35% 12%;
+    --popover-foreground: 210 33% 98%;
+
+    --primary: 176 33% 50%; /* 56aaa4 */
+    --primary-foreground: 176 35% 7%; /* 0a1817 */
+
+    --secondary: 176 35% 15%;
+    --secondary-foreground: 210 33% 98%;
+
+    --muted: 176 35% 15%;
+    --muted-foreground: 210 20% 70%;
+
+    --accent: 176 33% 40%; /* 478f89 */
+    --accent-foreground: 0 0% 100%;
+
+    /* Status colors for dark mode */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 33% 98%;
+
+    /* Border and Input for dark mode */
+    --border: 176 35% 15%;
+    --input: 176 35% 15%;
+    --ring: 176 33% 50%;
+
+    /* Sidebar for dark mode */
+    --sidebar-background: 176 35% 5%;
+    --sidebar-foreground: 210 33% 98%;
+    --sidebar-primary: 176 33% 50%;
+    --sidebar-primary-foreground: 176 35% 7%;
+    --sidebar-accent: 176 35% 10%;
+    --sidebar-accent-foreground: 210 33% 98%;
+    --sidebar-border: 176 35% 10%;
+    --sidebar-ring: 176 33% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply min-h-screen bg-background;
+  }
+
+  .content-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6;
+  }
+
+  .card-elevated {
+    @apply bg-card rounded-lg border border-border shadow-sm;
+  }
+
+  .stat-card {
+    @apply bg-card rounded-lg border border-border p-6 transition-shadow hover:shadow-md;
+  }
+
+  .table-container {
+    @apply bg-card rounded-lg border border-border overflow-hidden;
+  }
+
+  .form-section {
+    @apply bg-card rounded-lg border border-border p-6;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-md text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors;
+  }
+
+  .sidebar-link-active {
+    @apply bg-sidebar-accent text-sidebar-foreground;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .status-active {
+    @apply bg-success/10 text-success;
+  }
+
+  .status-inactive {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  .status-due {
+    @apply bg-destructive/10 text-destructive;
+  }
+
+  .status-advance {
+    @apply bg-accent/10 text-accent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
